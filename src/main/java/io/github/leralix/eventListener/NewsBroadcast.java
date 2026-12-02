@@ -7,15 +7,12 @@ import io.github.leralix.lang.Lang;
 import org.tan.api.events.*;
 
 import java.time.Instant;
-import java.util.logging.Logger;
 
 public class NewsBroadcast implements TanListener {
 
-    private final Logger pluginLogger;
     private final DiscordSRV discordSrvApi;
 
-    public NewsBroadcast(DiscordSRV discordSRV, Logger logger) {
-        this.pluginLogger = logger;
+    public NewsBroadcast(DiscordSRV discordSRV) {
         this.discordSrvApi = discordSRV;
     }
 

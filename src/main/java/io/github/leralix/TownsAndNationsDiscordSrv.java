@@ -10,7 +10,6 @@ import org.tan.api.TanAPI;
 import java.io.File;
 import java.util.Collections;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class TownsAndNationsDiscordSrv extends JavaPlugin {
 
@@ -22,7 +21,6 @@ public class TownsAndNationsDiscordSrv extends JavaPlugin {
         getLogger().log(Level.INFO, "\u001B[33m------------Towns & Nations-Discord SRV---------------\u001B[0m");
         instance = this;
 
-        Logger logger = getLogger();
         DiscordSRV discordSRV = DiscordSRV.getPlugin();
 
         getLogger().log(Level.INFO, "Loading configuration...");
@@ -33,7 +31,7 @@ public class TownsAndNationsDiscordSrv extends JavaPlugin {
         Lang.loadTranslations(new File(getDataFolder(),"lang") , Constants.getServerLang());
 
         getLogger().log(Level.INFO, "Registering broadcast...");
-        TanAPI.getInstance().getEventManager().registerEvents(new NewsBroadcast(discordSRV, logger));
+        TanAPI.getInstance().getEventManager().registerEvents(new NewsBroadcast(discordSRV));
 
         getLogger().log(Level.INFO, "Loaded successfully !");
         loadedSuccessfully = true;
